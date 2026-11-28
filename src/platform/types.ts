@@ -7,6 +7,29 @@
 
 export type UserRole = 'admin' | 'client';
 
+/**
+ * Metadatos exclusivos de registros ficticios en desarrollo local.
+ * En filas reales persistidas en Supabase esta propiedad permanece ausente.
+ */
+export interface DemoRecordMetadata {
+  isDemoData?: true;
+}
+
+export type WithDemoMetadata<T> = T & { isDemoData: true };
+
+export type StudioEnvironmentMode =
+  | 'demo-in-memory'
+  | 'production-pending'
+  | 'supabase';
+
+export interface PersistenceOperationSpec {
+  module: 'leads' | 'clientes' | 'propuestas' | 'proyectos' | 'pagos' | 'catalogo' | 'configuracion' | 'portal';
+  operation: string;
+  table: string;
+  status: 'demo-in-memory-only' | 'pending-supabase-rls';
+  notes: string;
+}
+
 export interface Profile {
   id: string;
   role: UserRole;
@@ -18,7 +41,7 @@ export interface Profile {
 
 export type ClientStatus = 'activo' | 'pausa' | 'completado';
 
-export interface Client {
+export interface Client extends DemoRecordMetadata {
   id: string;
   profileId?: string;
   convertedFromLeadId?: string;
@@ -31,18 +54,16 @@ export interface Client {
   status: ClientStatus;
   notes: string;
   createdAt: string;
-  isDemoData: true;
 }
 
 export type ClientMembershipRole = 'owner' | 'collaborator';
 
-export interface ClientMembership {
+export interface ClientMembership extends DemoRecordMetadata {
   id: string;
   clientId: string;
   profileId: string;
   memberRole: ClientMembershipRole;
   invitedAt: string;
-  isDemoData: true;
 }
 
 export type LeadStatus =
@@ -52,7 +73,7 @@ export type LeadStatus =
   | 'convertido'
   | 'archivado';
 
-export interface Lead {
+export interface Lead extends DemoRecordMetadata {
   id: string;
   name: string;
   business: string;
@@ -69,7 +90,6 @@ export interface Lead {
   convertedAt?: string;
   receivedAt: string;
   internalNotes: string;
-  isDemoData: true;
 }
 
 export type ProposalStatus = 'borrador' | 'enviada' | 'aprobada' | 'requiere_ajustes';
@@ -81,7 +101,7 @@ export interface ProposalItem {
   amountUsd: number;
 }
 
-export interface Proposal {
+export interface Proposal extends DemoRecordMetadata {
   id: string;
   code: string;
   clientId: string;
@@ -99,7 +119,6 @@ export interface Proposal {
   status: ProposalStatus;
   issuedAt: string;
   respondedAt?: string;
-  isDemoData: true;
 }
 
 export type ProjectStatus =
@@ -118,7 +137,7 @@ export interface ProjectStage {
   targetDate: string;
 }
 
-export interface Project {
+export interface Project extends DemoRecordMetadata {
   id: string;
   code: string;
   clientId: string;
@@ -131,10 +150,9 @@ export interface Project {
   estimatedLaunchDate: string;
   previewUrl?: string;
   stages: ProjectStage[];
-  isDemoData: true;
 }
 
-export interface ProjectUpdate {
+export interface ProjectUpdate extends DemoRecordMetadata {
   id: string;
   projectId: string;
   clientId: string;
@@ -143,13 +161,12 @@ export interface ProjectUpdate {
   stageLabel: string;
   authorName: string;
   publishedAt: string;
-  isDemoData: true;
 }
 
 export type ProjectFileCategory = 'propuesta' | 'diseno' | 'activos' | 'entrega';
 export type ProjectFileVisibility = 'client' | 'admin_only';
 
-export interface ProjectFile {
+export interface ProjectFile extends DemoRecordMetadata {
   id: string;
   projectId: string;
   clientId: string;
@@ -161,13 +178,12 @@ export interface ProjectFile {
   sizeLabel: string;
   sharedAt: string;
   storagePathPlaceholder: string;
-  isDemoData: true;
 }
 
 export type PaymentKind = 'anticipo' | 'saldo' | 'adicional';
 export type PaymentVerificationStatus = 'pendiente_verificacion' | 'verificado' | 'observado';
 
-export interface Payment {
+export interface Payment extends DemoRecordMetadata {
   id: string;
   clientId: string;
   projectId: string;
@@ -181,13 +197,12 @@ export interface Payment {
   recordedAt: string;
   status: PaymentVerificationStatus;
   verificationNote: string;
-  isDemoData: true;
 }
 
 export type NotificationChannel = 'email' | 'whatsapp_manual';
 export type NotificationDeliveryStatus = 'pendiente' | 'enviado' | 'fallido';
 
-export interface NotificationLog {
+export interface NotificationLog extends DemoRecordMetadata {
   id: string;
   recipientProfileId?: string;
   recipientEmail: string;
@@ -201,7 +216,6 @@ export interface NotificationLog {
   relatedEntityId: string;
   status: NotificationDeliveryStatus;
   createdAt: string;
-  isDemoData: true;
 }
 
 export type CatalogGroup =

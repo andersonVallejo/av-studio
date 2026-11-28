@@ -1,6 +1,6 @@
 import React from 'react';
 import { STUDIO_CONTACT } from '../../assets/js/studio-logic.js';
-import { SUPABASE_MIGRATION_BLUEPRINT } from '../platform/repositories';
+import { SUPABASE_MIGRATION_BLUEPRINT } from '../platform/productionRepository';
 import { StudioBrandMark } from '../platform/StudioBrandMark';
 
 export const SettingsModule: React.FC = () => {

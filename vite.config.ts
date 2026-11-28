@@ -65,8 +65,38 @@ function createDemoDataAttrSyncPlugin(): Plugin {
   };
 }
 
+function createProductionDemoGuardPlugin(isBuild: boolean): Plugin {
+  const virtualId = '\0av-studio-dev-only-stub';
+  return {
+    name: 'av-studio-production-demo-guard',
+    enforce: 'pre',
+    resolveId(source) {
+      if (!isBuild) return null;
+      if (
+        source === './DevAdminWorkspace' ||
+        source === './DevPortalWorkspace' ||
+        source.endsWith('/platform/demoData') ||
+        source.endsWith('/platform/repositories')
+      ) {
+        return virtualId;
+      }
+      return null;
+    },
+    load(id) {
+      if (id === virtualId) {
+        return 'export const DevAdminWorkspace = () => null; export const DevPortalWorkspace = () => null; export function createDemoStudioRepository() { return null; } export const DEMO_DATA = null; export const DEMO_DATASET_NOTICE = null;';
+      }
+      return null;
+    },
+  };
+}
+
 export default defineConfig(({command, isPreview}) => {
   const isDevServer = command === 'serve' && !isPreview;
+  const isBuild = command === 'build';
+  if (isBuild) {
+    process.env.NODE_ENV = 'production';
+  }
   const devCspNonce = isDevServer ? generateCspNonce() : '';
   const devSecurityHeaders = isDevServer
     ? buildSecurityHeaders({isDev: true, nonce: devCspNonce})
@@ -74,7 +104,13 @@ export default defineConfig(({command, isPreview}) => {
 
   return {
     base: './',
-    plugins: [react(), tailwindcss(), createOptionalSeoPlugin(), createDemoDataAttrSyncPlugin()],
+    plugins: [
+      react(),
+      tailwindcss(),
+      createProductionDemoGuardPlugin(isBuild),
+      createOptionalSeoPlugin(),
+      createDemoDataAttrSyncPlugin(),
+    ],
     ...(isDevServer ? {html: {cspNonce: devCspNonce}} : {}),
     build: {
       rollupOptions: {
