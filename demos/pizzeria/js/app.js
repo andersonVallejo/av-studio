@@ -8,47 +8,47 @@ import {
 
 const PRODUCT_MEDIA = {
   'pizza-margherita': {
-    src: './images/pizza-margherita.jpg',
+    src: new URL('../images/pizza-margherita.jpg', import.meta.url).href,
     alt: 'Pizza Margherita al Horno con tomate San Marzano, mozzarella fior di latte y albahaca',
     format: '32 cm · Horno directo',
   },
   'pizza-diavola': {
-    src: './images/pizza-diavola.jpg',
+    src: new URL('../images/pizza-diavola.jpg', import.meta.url).href,
     alt: 'Pizza Diavola & Miel Picante con pepperoni artesanal, chile serrano y miel andina',
     format: '32 cm · Horno directo',
   },
   'pizza-cuatro-quesos': {
-    src: './images/pizza-cuatro-quesos.jpg',
+    src: new URL('../images/pizza-cuatro-quesos.jpg', import.meta.url).href,
     alt: 'Pizza Cuatro Quesos del Sur con mozzarella, queso maduro, provolone y queso azul',
     format: '32 cm · Orégano de huerta',
   },
   'burger-doble': {
-    src: './images/burger-combo.jpg',
+    src: new URL('../images/burger-combo.jpg', import.meta.url).href,
     alt: 'Hamburguesa Doble Smash Bravo con doble queso cheddar y papas rústicas',
     format: 'Pan brioche · Con papas',
   },
   'burger-ahumada': {
-    src: './images/burger-tocino.jpg',
+    src: new URL('../images/burger-tocino.jpg', import.meta.url).href,
     alt: 'Hamburguesa Crispy Tocino & Cebolla con carne de 160g, tocino crocante y cebolla caramelizada',
     format: '160 g · Con papas rústicas',
   },
   'combo-duo': {
-    src: './images/combo-duo.jpg',
+    src: new URL('../images/combo-duo.jpg', import.meta.url).href,
     alt: 'Combo Dúo Cuenca con pizza artesanal de 32 cm, pan de ajo y dos gaseosas',
     format: 'Combo para 2 · En USD',
   },
   'combo-amigos': {
-    src: './images/combo-burgers.jpg',
+    src: new URL('../images/combo-burgers.jpg', import.meta.url).href,
     alt: 'Combo Burgers x2 con dos Doble Smash Bravo, papas sazonadas y dos bebidas',
     format: '2 burgers · 2 bebidas',
   },
   'comp-pan-ajo': {
-    src: './images/pan-ajo.jpg',
+    src: new URL('../images/pan-ajo.jpg', import.meta.url).href,
     alt: 'Bastones de Pan al Ajo horneados con mantequilla de hierbas y queso parmesano',
     format: 'Horneado al momento',
   },
   'comp-papas': {
-    src: './images/papas-bravas.jpg',
+    src: new URL('../images/papas-bravas.jpg', import.meta.url).href,
     alt: 'Papas Bravas doradas con pimentón dulce y salsa alioli artesanal',
     format: 'Porción compartible',
   },
@@ -198,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     filtered.forEach((item) => {
       const media = PRODUCT_MEDIA[item.id] || {
-        src: './images/pizza-horno.jpg',
+        src: new URL('../images/pizza-horno.jpg', import.meta.url).href,
         alt: item.name,
         format: item.category,
       };

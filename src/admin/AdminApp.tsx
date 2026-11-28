@@ -207,7 +207,7 @@ export const AdminApp: React.FC = () => {
       >
         <div className="p-6 space-y-8">
           <div className="flex items-start justify-between gap-2">
-            <a href="/index.html" aria-label="Volver al sitio público AV·STUDIO">
+            <a href="./index.html" aria-label="Volver al sitio público AV·STUDIO">
               <StudioBrandMark variant="light" showSignature compact />
             </a>
             <button
@@ -252,7 +252,7 @@ export const AdminApp: React.FC = () => {
           </p>
           <div className="flex flex-col gap-1.5 pt-1">
             <a
-              href="/portal.html"
+              href="./portal.html"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-between text-[#F3F0E9] hover:text-[#C96F4A] font-medium"
@@ -261,7 +261,7 @@ export const AdminApp: React.FC = () => {
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
             <a
-              href="/index.html"
+              href="./index.html"
               className="inline-flex items-center justify-between text-[#B8B5AE] hover:text-[#F3F0E9]"
             >
               <span>Ir al sitio público</span>
@@ -297,7 +297,7 @@ export const AdminApp: React.FC = () => {
 
           <div className="flex items-center gap-3 shrink-0">
             <a
-              href="/portal.html"
+              href="./portal.html"
               target="_blank"
               rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-[0.8125rem] font-semibold border border-[rgba(23,23,23,0.22)] bg-[#FAF8F4] text-[#171717] rounded-[4px] hover:border-[#171717] whitespace-nowrap"
@@ -305,7 +305,7 @@ export const AdminApp: React.FC = () => {
               <span>Abrir Portal Cliente (demo)</span>
             </a>
             <a
-              href="/index.html"
+              href="./index.html"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-[0.8125rem] font-semibold bg-[#171717] text-[#F3F0E9] rounded-[4px] hover:bg-[#9E4A28] transition-colors whitespace-nowrap"
             >
               <span>Sitio público</span>

@@ -47,6 +47,24 @@ function createOptionalSeoPlugin(): Plugin {
   };
 }
 
+function createDemoDataAttrSyncPlugin(): Plugin {
+  return {
+    name: 'av-studio-sync-demo-data-attrs',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        if (!ctx.filename || !ctx.filename.includes(`${path.sep}demos${path.sep}`)) {
+          return html;
+        }
+        return html.replace(
+          /(data-(?:lightbox-src|gym-lightbox-src|space-img|gallery-img)=["'])([^"']+)(["'][\s\S]{0,600}?<img[\s\S]{0,400}?src=["'])([^"']+)(["'])/g,
+          (_full, p1, _oldVal, p3, bundledSrc, p5) => `${p1}${bundledSrc}${p3}${bundledSrc}${p5}`
+        );
+      },
+    },
+  };
+}
+
 export default defineConfig(({command, isPreview}) => {
   const isDevServer = command === 'serve' && !isPreview;
   const devCspNonce = isDevServer ? generateCspNonce() : '';
@@ -55,7 +73,8 @@ export default defineConfig(({command, isPreview}) => {
     : PRODUCTION_SECURITY_HEADERS;
 
   return {
-    plugins: [react(), tailwindcss(), createOptionalSeoPlugin()],
+    base: './',
+    plugins: [react(), tailwindcss(), createOptionalSeoPlugin(), createDemoDataAttrSyncPlugin()],
     ...(isDevServer ? {html: {cspNonce: devCspNonce}} : {}),
     build: {
       rollupOptions: {

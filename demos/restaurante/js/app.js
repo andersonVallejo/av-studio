@@ -8,31 +8,31 @@ import {
 
 const DISH_MEDIA = {
   'ceviche-trucha': {
-    src: './images/tiradito-trucha.jpg',
+    src: new URL('../images/tiradito-trucha.jpg', import.meta.url).href,
     alt: 'Tiradito de Trucha del Cajas con leche de tigre de maracuyá y choclo crocante',
   },
   llapingachos: {
-    src: './images/llapingachos.jpg',
+    src: new URL('../images/llapingachos.jpg', import.meta.url).href,
     alt: 'Trío de Llapingachos dorados con salsa de maní tostado y curtido criollo',
   },
   'trucha-brasa': {
-    src: './images/plato-trucha.jpg',
+    src: new URL('../images/plato-trucha.jpg', import.meta.url).href,
     alt: 'Trucha Sellada en Puré de Melloco con aceite aromático de cilantro',
   },
   'seco-cordero': {
-    src: './images/cordero-jora.jpg',
+    src: new URL('../images/cordero-jora.jpg', import.meta.url).href,
     alt: 'Cordero Braseado en Chicha de Jora con arroz con mote y maduro asado',
   },
   'lomo-leña': {
-    src: './images/lomo-brasa.jpg',
+    src: new URL('../images/lomo-brasa.jpg', import.meta.url).href,
     alt: 'Lomo Fino a la Brasa con chimichurri de hierbas, papas al romero y emulsión de ajo',
   },
   'higos-queso': {
-    src: './images/higos-queso.jpg',
+    src: new URL('../images/higos-queso.jpg', import.meta.url).href,
     alt: 'Higos Confitados en almíbar de panela con helado artesanal de queso tierno',
   },
   'canelazo-sin-licor': {
-    src: './images/infusion-naranjilla.jpg',
+    src: new URL('../images/infusion-naranjilla.jpg', import.meta.url).href,
     alt: 'Infusión Caliente de Naranjilla y Canela en vaso de vidrio acanalado',
   },
 };
@@ -151,7 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     filtered.forEach((dish) => {
       const media = DISH_MEDIA[dish.id] || {
-        src: './images/plato-trucha.jpg',
+        src: new URL('../images/plato-trucha.jpg', import.meta.url).href,
         alt: dish.name,
       };
 

@@ -11,27 +11,27 @@ import {
 
 const SERVICE_MEDIA = {
   'corte-clasico': {
-    src: './images/corte-clasico.jpg',
+    src: new URL('../images/corte-clasico.jpg', import.meta.url).href,
     alt: 'Corte clásico masculino acabado con tijera en ambiente de barbería oscura',
   },
   'corte-fade': {
-    src: './images/servicio-fade.jpg',
+    src: new URL('../images/servicio-fade.jpg', import.meta.url).href,
     alt: 'Degradado Skin Fade limpio con iluminación cálida de bronce',
   },
   'barba-ritual': {
-    src: './images/servicio-barba.jpg',
+    src: new URL('../images/servicio-barba.jpg', import.meta.url).href,
     alt: 'Perfilado de barba junto a toallas oscuras y aceite botánico en piedra pizarra',
   },
   'afeitado-tradicional': {
-    src: './images/servicio-afeitado.jpg',
+    src: new URL('../images/servicio-afeitado.jpg', import.meta.url).href,
     alt: 'Espuma tibia en cuenco de cerámica con brocha y navaja de acero sobre piedra oscura',
   },
   'ritual-tres-filos': {
-    src: './images/servicio-ritual.jpg',
+    src: new URL('../images/servicio-ritual.jpg', import.meta.url).href,
     alt: 'Toallas calientes enrolladas, cepillo, carbón activo y peine de bronce sobre madera',
   },
   'limpieza-facial': {
-    src: './images/servicio-facial.jpg',
+    src: new URL('../images/servicio-facial.jpg', import.meta.url).href,
     alt: 'Estación de cuidado facial masculino con vapor suave, arcilla mineral y lino oscuro',
   },
 };
@@ -47,7 +47,7 @@ function renderServices() {
 
   list.forEach((srv) => {
     const media = SERVICE_MEDIA[srv.id] || {
-      src: './images/corte-clasico.jpg',
+      src: new URL('../images/corte-clasico.jpg', import.meta.url).href,
       alt: srv.name,
     };
 

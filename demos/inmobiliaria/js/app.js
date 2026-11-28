@@ -12,27 +12,27 @@ const WHATSAPP_BASE = 'https://wa.me/593979290747';
 
 const PROPERTY_MEDIA = {
   'AH-101': {
-    src: './images/prop-casa-vergel.jpg',
+    src: new URL('../images/prop-casa-vergel.jpg', import.meta.url).href,
     alt: 'Casa contemporánea de dos plantas con jardín interior y acabados en madera en El Vergel',
   },
   'AH-102': {
-    src: './images/prop-depto-tomebamba.jpg',
+    src: new URL('../images/prop-depto-tomebamba.jpg', import.meta.url).href,
     alt: 'Departamento luminoso con terraza panorámica hacia el río Tomebamba en Puertas del Sol',
   },
   'AH-103': {
-    src: './images/prop-suite-yanuncay.jpg',
+    src: new URL('../images/prop-suite-yanuncay.jpg', import.meta.url).href,
     alt: 'Suite familiar moderna con sala de estar y ventanales luminosos en Yanuncay',
   },
   'AH-104': {
-    src: './images/prop-terreno-andino.jpg',
+    src: new URL('../images/prop-terreno-andino.jpg', import.meta.url).href,
     alt: 'Terreno residencial plano rodeado de colinas verdes andinas al norte de Cuenca',
   },
   'AH-105': {
-    src: './images/prop-casa-oficina.jpg',
+    src: new URL('../images/prop-casa-oficina.jpg', import.meta.url).href,
     alt: 'Residencia contemporánea de ladrillo y madera con despacho en El Vergel',
   },
   'AH-106': {
-    src: './images/prop-vivienda-yanuncay.jpg',
+    src: new URL('../images/prop-vivienda-yanuncay.jpg', import.meta.url).href,
     alt: 'Vivienda de estreno de líneas limpias con jardín privado en Yanuncay',
   },
 };
@@ -42,7 +42,7 @@ let activeDialogPropId = null;
 function getPropertyMedia(propId) {
   return (
     PROPERTY_MEDIA[propId] || {
-      src: './images/inmobiliaria.jpg',
+      src: new URL('../images/inmobiliaria.jpg', import.meta.url).href,
       alt: 'Propiedad residencial demostrativa en Cuenca',
     }
   );

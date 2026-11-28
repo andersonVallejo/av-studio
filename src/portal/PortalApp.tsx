@@ -79,7 +79,7 @@ export const PortalApp: React.FC = () => {
       {/* Clean 3-Zone Top Header */}
       <header className="bg-[#FAF8F4] border-b border-[rgba(23,23,23,0.13)]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-5 lg:px-8 h-[68px] flex items-center justify-between gap-4">
-          <a href="/index.html" aria-label="AV·STUDIO — Ir al sitio público" className="min-w-0 shrink-0">
+          <a href="./index.html" aria-label="AV·STUDIO — Ir al sitio público" className="min-w-0 shrink-0">
             <StudioBrandMark variant="dark" compact />
           </a>
 
@@ -583,7 +583,7 @@ export const PortalApp: React.FC = () => {
       <footer className="border-t border-[rgba(23,23,23,0.13)] bg-[#FAF8F4] py-5 px-5 lg:px-8 text-[0.8125rem] text-[#5C5B57]">
         <div className="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-3">
           <span>AV·STUDIO · {STUDIO_CONTACT.owner} · {STUDIO_CONTACT.slogan}</span>
-          <a href="/index.html" className="font-semibold text-[#171717] hover:text-[#9E4A28]">
+          <a href="./index.html" className="font-semibold text-[#171717] hover:text-[#9E4A28]">
             Volver al sitio público →
           </a>
         </div>
