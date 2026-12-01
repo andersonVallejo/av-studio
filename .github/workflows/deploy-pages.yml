@@ -49,7 +49,8 @@ jobs:
           test -f dist/admin.html
           test -f dist/portal.html
           test -f dist/politica-privacidad.html
-          test -f dist/assets/aistudio/Estudio_creativo_AV_STUDIO_c_lido_y_moderno_98161119.png
+          ls dist/assets/hero-estudio-av-studio-*.png >/dev/null 2>&1
+          grep -q 'hero-estudio-av-studio-' dist/index.html
           for demo in academia automotriz barberia belleza cafeteria consultorio eventos gimnasio hotel inmobiliaria juridico odontologia pasteleria pizzeria restaurante tienda; do
             test -f "dist/demos/${demo}/index.html"
           done

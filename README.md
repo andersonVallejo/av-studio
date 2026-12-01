@@ -34,9 +34,8 @@ AV-STUDIO/
 ├── assets/
 │   ├── css/                    # Estilos editoriales globales y responsive
 │   ├── js/                     # Lógica pública, navegación, contacto y pruebas unitarias (.mjs)
-│   ├── images/                 # Activos visuales del sitio público
+│   ├── images/                 # Activos visuales y fotografía principal de portada
 │   └── icons/
-├── public/assets/aistudio/     # Imagen principal de la portada
 ├── demos/                      # 16 demostraciones interactivas independientes + pruebas
 └── src/
     ├── platform/               # Tipos de dominio, repositorios (dev vs producción) y utilidades
